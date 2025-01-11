@@ -2,6 +2,7 @@
 #include <istream>
 #include <ranges>
 #include <vector>
+#include <algorithm>
 #include <bit>
 
 int main() {
@@ -12,10 +13,9 @@ int main() {
     for (int i = 0; i < N; i++) {
         input >> nums[i];
     }
-    int count = 0;
     std::vector<int> zero_nums(N);
-    for (auto &&[n, zero_num] : std::views::zip(nums, zero_nums)) {
-        zero_num = std::countr_zero(n);
+    for (size_t i = 0; i < nums.size(); ++i) {
+        zero_nums[i] = std::countr_zero(nums[i]);
     }
     // print all for debug
     // for (int i = 0; i < N; i++) {
